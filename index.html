@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>赛博扔圣杯 · 电子掷筊</title>
+<meta name="description" content="赛博扔圣杯：在线电子掷筊。轻点一掷，圣杯、笑杯、阴杯、立杯皆有可能；支持连掷成卦、卦历留存，单文件开源。">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23150c0e'/%3E%3Cpath d='M14 34 C28 88 72 88 86 34 C72 60 28 60 14 34 Z' fill='%23ecc68a'/%3E%3Ccircle cx='50' cy='53' r='6' fill='%23b3342c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0a10;
+  --gold:#ecc68a;
+  --gold-soft:#f7e3bf;
+  --gold-2:#b98a4a;
+  --gold-dim:#8c6b3f;
+  --red:#c5382e;
+  --red-deep:#7d1d18;
+  --jade:#63e6c8;
+  --ink:#f4ead8;
+  --muted:#a99d8b;
+  --line:rgba(236,198,138,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:var(--bg);}
+body{
+  background:
+    radial-gradient(900px 560px at 50% -12%, #3d1818 0%, rgba(61,24,24,0) 62%),
+    radial-gradient(700px 520px at 88% 32%, rgba(56,138,128,.13), transparent 62%),
+    radial-gradient(620px 520px at 8% 74%, rgba(130,64,32,.12), transparent 62%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+/* 赛博网格底纹 */
+.grid-bg{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(236,198,138,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236,198,138,.045) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 0%, transparent 78%);
+}
+#smoke{position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;}
+.wrap{position:relative; z-index:2; max-width:520px; margin:0 auto; padding:24px 16px 104px;}
+
+/* ===== 头部 ===== */
+header{position:relative; text-align:center; padding-top:6px;}
+.sound-btn{
+  position:absolute; right:0; top:0; display:flex; align-items:center; gap:5px;
+  background:transparent; border:1px solid var(--line); color:#c8b592; border-radius:999px;
+  padding:5px 10px; font-size:11.5px; letter-spacing:.08em; font-family:inherit; cursor:pointer;
+  transition:.2s;
+}
+.sound-btn:active{background:rgba(236,198,138,.1);}
+.sound-btn svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+.sound-btn.off{color:#6f6558; border-color:rgba(236,198,138,.12);}
+kicker{display:block; font-family:Georgia,"Times New Roman",serif; font-size:10.5px; letter-spacing:.46em; color:var(--gold-dim); margin-top:26px;}
+h1{
+  margin:10px 0 6px; font-size:clamp(34px,9.4vw,46px); font-weight:900; letter-spacing:.12em; line-height:1.15;
+  background:linear-gradient(180deg,#fff6e2 0%,#ecc68a 52%,#a9742f 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 3px 16px rgba(236,198,138,.28));
+}
+.tagline{margin:0; font-size:12.5px; letter-spacing:.34em; color:var(--muted); text-indent:.34em;}
+
+/* ===== 所问之事 ===== */
+.quest{
+  margin-top:22px; padding:13px 14px 12px; border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(32,19,20,.72), rgba(15,11,15,.72));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px -22px #000;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.q-label{display:block; font-size:11.5px; letter-spacing:.22em; color:var(--gold-2); margin-bottom:2px;}
+#question{
+  width:100%; background:transparent; border:none; border-bottom:1px dashed rgba(236,198,138,.3);
+  padding:8px 2px 7px; color:var(--ink); font-family:inherit; font-size:16px; outline:none; border-radius:0;
+}
+#question::placeholder{color:#6f6558;}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.chip{
+  font-family:inherit; font-size:12px; padding:4px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(236,198,138,.2); color:#cbb78f; background:rgba(236,198,138,.05); transition:.2s;
+}
+.chip:active{transform:scale(.95);}
+.chip.on{border-color:var(--gold); color:#fff0cf; background:rgba(236,198,138,.16);}
+
+/* ===== 神案舞台 ===== */
+.streak{display:flex; justify-content:center; align-items:center; gap:9px; margin-top:14px; min-height:20px;}
+.streak .dot{
+  width:9px; height:9px; border-radius:50%; border:1px solid rgba(236,198,138,.45);
+  background:transparent; transition:.3s;
+}
+.streak-text{font-size:12px; letter-spacing:.18em; color:var(--muted); margin-left:4px;}
+.streak[data-type="sheng"] .dot.on{background:#f6d694; border-color:#f6d694; box-shadow:0 0 10px rgba(246,214,148,.85);}
+.streak[data-type="xiao"] .dot.on{background:#8be8d8; border-color:#8be8d8; box-shadow:0 0 10px rgba(139,232,216,.7);}
+.streak[data-type="yin"] .dot.on{background:#d98a86; border-color:#d98a86; box-shadow:0 0 10px rgba(217,138,134,.6);}
+.streak[data-type="li"] .dot.on{background:#fff5c8; border-color:#fff5c8; box-shadow:0 0 12px rgba(255,245,200,.9);}
+
+.stage{position:relative; height:344px; perspective:880px; perspective-origin:50% 30%;}
+.table{
+  position:absolute; left:50%; top:48%; width:322px; height:250px;
+  margin:-125px 0 0 -161px;
+  transform:rotateX(54deg); transform-style:preserve-3d;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 42%, #48221f 0%, #2c1517 46%, #180d10 78%, #0e080b 100%);
+  box-shadow:
+    inset 0 0 46px rgba(0,0,0,.78),
+    inset 0 0 0 1.5px rgba(236,198,138,.26),
+    0 0 0 4px rgba(92,54,34,.55),
+    0 0 0 5px rgba(236,198,138,.14),
+    0 40px 46px -20px rgba(0,0,0,.9),
+    0 0 70px rgba(236,198,138,.12);
+}
+.table::before{
+  content:""; position:absolute; inset:7px; border-radius:50%;
+  border:1px dashed rgba(236,198,138,.17); pointer-events:none;
+}
+.bagua{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
+
+.shadow{
+  position:absolute; left:50%; top:50%; width:126px; height:71px; margin:-35.5px 0 0 -63px;
+  border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.74), rgba(0,0,0,0) 100%);
+  pointer-events:none; opacity:.7;
+}
+.block{
+  position:absolute; left:50%; top:50%; width:126px; height:71px; margin:-35.5px 0 0 -63px;
+  transform-style:preserve-3d; will-change:transform; pointer-events:none;
+}
+.face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;}
+.face svg{display:block; width:100%; height:100%; overflow:visible;}
+.face.flat{transform:translateZ(4px);}
+.face.convex{transform:translateZ(-4px) rotateY(180deg);}
+.block.standing .face svg{filter:drop-shadow(0 0 9px rgba(255,240,175,.95));}
+
+/* ===== 掷筊按钮 ===== */
+.throw-row{display:flex; flex-direction:column; align-items:center; margin-top:6px;}
+#throwBtn{
+  position:relative; display:flex; align-items:center; justify-content:center; gap:10px;
+  width:198px; height:58px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(255,222,176,.55);
+  background:linear-gradient(180deg, #d94a3c 0%, #a6271e 56%, #7c1611 100%);
+  color:#fff3dc; font-family:inherit; font-weight:700; font-size:21px; letter-spacing:.42em; text-indent:.42em;
+  box-shadow:0 12px 28px -10px rgba(197,56,46,.7), inset 0 1px 0 rgba(255,255,255,.28), 0 0 0 5px rgba(197,56,46,.13);
+  transition:transform .12s ease, filter .2s ease, box-shadow .2s ease;
+  touch-action:manipulation;
+}
+#throwBtn:active:not(:disabled){transform:translateY(2px) scale(.98);}
+#throwBtn:disabled{filter:saturate(.45) brightness(.72); cursor:default;}
+#throwBtn .cup{width:22px; height:22px; flex:none;}
+.hint{text-align:center; color:var(--muted); font-size:12.5px; letter-spacing:.14em; margin-top:13px; min-height:19px; transition:opacity .25s;}
+.stat{text-align:center; font-size:11.5px; letter-spacing:.12em; color:#7d7365; margin-top:3px; min-height:16px;}
+
+/* ===== 结果卡 ===== */
+.result{
+  --c:#f6d694; --c-soft:rgba(246,214,148,.12); --c-line:rgba(246,214,148,.45); --glow:rgba(246,214,148,.32);
+  margin-top:20px; padding:18px 16px 15px; border-radius:18px; position:relative; overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(34,20,18,.88), rgba(14,10,14,.88));
+  display:none;
+}
+.result.show{display:block; animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes cardIn{0%{opacity:0; transform:translateY(14px);}100%{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .result.show{animation:none;} }
+.result[data-type="sheng"]{--c:#f6d694; --c-soft:rgba(246,214,148,.13); --c-line:rgba(246,214,148,.5); --glow:rgba(246,214,148,.34);}
+.result[data-type="xiao"]{--c:#8be8d8; --c-soft:rgba(139,232,216,.10); --c-line:rgba(139,232,216,.42); --glow:rgba(139,232,216,.28);}
+.result[data-type="yin"]{--c:#e09a94; --c-soft:rgba(224,154,148,.10); --c-line:rgba(224,154,148,.42); --glow:rgba(224,154,148,.26);}
+.result[data-type="li"]{--c:#fff5c8; --c-soft:rgba(255,240,170,.15); --c-line:rgba(255,240,170,.62); --glow:rgba(255,240,170,.5);}
+.result::before{
+  content:""; position:absolute; inset:-40% -30% auto -30%; height:160%; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 30%, var(--c-soft), transparent 62%);
+  opacity:.9;
+}
+.res-head{position:relative; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.res-name{
+  font-size:46px; font-weight:900; letter-spacing:.1em; line-height:1.05; color:var(--c);
+  text-shadow:0 0 26px var(--glow);
+  animation:nameIn .55s cubic-bezier(.2,1.5,.3,1) both;
+}
+@keyframes nameIn{0%{transform:scale(.6); opacity:0;}100%{transform:scale(1); opacity:1;}}
+.res-tag{
+  font-size:11.5px; letter-spacing:.16em; padding:4px 10px; border-radius:999px;
+  color:var(--c); border:1px solid var(--c-line); background:var(--c-soft); white-space:nowrap;
+}
+.res-form{position:relative; margin-top:8px; font-size:12.5px; letter-spacing:.16em; color:var(--muted);}
+.res-desc{position:relative; margin:12px 0 0; font-size:15px; line-height:1.88; color:#eadfcd;}
+.res-tip{position:relative; margin-top:11px; padding-top:10px; border-top:1px dashed rgba(236,198,138,.2); font-size:13px; line-height:1.75; color:var(--c);}
+.res-q{position:relative; margin-top:9px; font-size:12px; color:#8b806f; letter-spacing:.06em; word-break:break-all;}
+.res-actions{position:relative; display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+.btn-ghost{
+  font-family:inherit; font-size:12.5px; letter-spacing:.1em; padding:8px 15px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(236,198,138,.28); background:transparent; color:#d8c7a6; transition:.2s;
+}
+.btn-ghost:active{background:rgba(236,198,138,.12); transform:scale(.97);}
+
+/* ===== 卦历 ===== */
+.history{margin-top:24px;}
+.h-title{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px;}
+.h-title h2{margin:0; font-size:12.5px; font-weight:600; letter-spacing:.26em; color:var(--gold-2);}
+.h-clear{font-family:inherit; font-size:11.5px; letter-spacing:.08em; color:#8b7b62; background:none; border:none; cursor:pointer; padding:4px 2px;}
+.h-clear:active{color:#e0c896;}
+.h-list{display:flex; flex-direction:column; gap:6px;}
+.h-item{display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:11px; border:1px solid rgba(236,198,138,.1); background:rgba(255,255,255,.028); font-size:13px;}
+.h-item .h-name{font-weight:700; letter-spacing:.08em; min-width:44px; color:#e5cd9c;}
+.h-item[data-type="xiao"] .h-name{color:#8be8d8;}
+.h-item[data-type="yin"] .h-name{color:#dd9a95;}
+.h-item[data-type="li"] .h-name{color:#fff3bd;}
+.h-item .h-q{flex:1; min-width:0; color:#cbbfa9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.h-item .h-time{color:#7a7062; font-size:11.5px; font-variant-numeric:tabular-nums; flex:none;}
+.h-empty{color:#6f6558; font-size:12.5px; text-align:center; padding:14px 0;}
+
+/* ===== 规则 ===== */
+.rules{margin-top:24px; padding-top:16px; border-top:1px solid rgba(236,198,138,.14);}
+.rules h2{margin:0 0 10px; font-size:12.5px; font-weight:600; letter-spacing:.26em; color:var(--gold-2);}
+.rules ol{margin:0; padding-left:20px; color:#c9bda8; font-size:13px; line-height:1.95;}
+.rules li::marker{color:var(--gold-dim);}
+.rules b{color:#f0dbaf; font-weight:600;}
+.rules .dim{color:#8f8472;}
+
+footer{margin-top:26px; text-align:center; font-size:11.5px; line-height:2; letter-spacing:.08em; color:#6f6558;}
+footer a{color:#a08a63; text-decoration:none; border-bottom:1px dotted #6d5a3c;}
+
+/* ===== 制作者朱印 ===== */
+.seal{
+  position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:20;
+  width:34px; height:52px; border-radius:7px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(160deg, #bb382f, #7d1a15 80%);
+  border:1.5px solid rgba(255,224,178,.62); color:#ffe9c9;
+  writing-mode:vertical-rl; text-orientation:upright; font-size:14px; font-weight:900; letter-spacing:2px;
+  box-shadow:0 5px 16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.22);
+  user-select:-moz-none; pointer-events:none;
+}
+
+/* ===== 异象 / 成卦横幅 ===== */
+.grand{
+  position:fixed; inset:0; z-index:35; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  pointer-events:none; opacity:0; transition:opacity .4s ease; text-align:center; padding:0 24px;
+  --c:#f6d694; --glow:rgba(246,214,148,.4);
+}
+.grand[data-type="xiao"]{--c:#8be8d8; --glow:rgba(139,232,216,.35);}
+.grand[data-type="yin"]{--c:#e09a94; --glow:rgba(224,154,148,.3);}
+.grand[data-type="li"]{--c:#fff5c8; --glow:rgba(255,245,200,.6);}
+.grand.show{opacity:1;}
+.grand::before{
+  content:""; position:absolute; left:50%; top:50%; width:150vmax; height:150vmax; margin:-75vmax 0 0 -75vmax;
+  background:repeating-conic-gradient(from 0deg, var(--glow) 0deg 5deg, transparent 5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle, #000 0%, transparent 55%);
+  mask-image:radial-gradient(circle, #000 0%, transparent 55%);
+  opacity:0; transition:opacity .5s ease; animation:raySpin 24s linear infinite;
+}
+.grand.show::before{opacity:.55;}
+@keyframes raySpin{to{transform:rotate(360deg);}}
+.g-title{
+  position:relative; font-size:clamp(38px,12vw,54px); font-weight:900; letter-spacing:.22em; text-indent:.22em;
+  color:var(--c); text-shadow:0 0 44px var(--glow), 0 0 8px var(--glow);
+  transform:scale(.7); transition:transform .55s cubic-bezier(.2,1.5,.3,1);
+}
+.grand.show .g-title{transform:scale(1);}
+.g-sub{position:relative; margin-top:14px; font-size:13.5px; letter-spacing:.16em; line-height:1.9; color:#e8dcc8; text-shadow:0 1px 10px #000;}
+.grand::after{content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(8,6,8,.72) 0%, rgba(8,6,8,.28) 55%, transparent 80%); z-index:-1;}
+
+/* ===== 提示条 ===== */
+.toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
+  z-index:40; padding:8px 18px; border-radius:999px; white-space:nowrap;
+  background:rgba(26,19,17,.94); border:1px solid rgba(236,198,138,.36); color:#f0e2c6; font-size:13px; letter-spacing:.06em;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+
+@media (prefers-reduced-motion: reduce){
+  .grand::before{animation:none;}
+  .res-name{animation:none;}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="切换音效">
+      <svg id="soundOnIcon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+      <span id="soundText">音效开</span>
+    </button>
+    <kicker>CYBER · JIAOBEI</kicker>
+    <h1>赛博扔圣杯</h1>
+    <p class="tagline">心诚则灵 · 电子掷筊</p>
+  </header>
+
+  <main>
+    <!-- ===== 所问之事 ===== -->
+    <section class="quest">
+      <label class="q-label" for="question">心 中 所 问</label>
+      <input id="question" type="text" maxlength="40" autocomplete="off" placeholder="默念一个能用「是 / 否」回答的问题">
+      <div class="chips" id="chips">
+        <button class="chip" type="button">今日运势如何</button>
+        <button class="chip" type="button">此事可成吗</button>
+        <button class="chip" type="button">考试能顺利吗</button>
+        <button class="chip" type="button">所愿能成真吗</button>
+      </div>
+    </section>
+
+    <!-- ===== 神案 ===== -->
+    <div class="streak" id="streak" data-type="sheng">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="streak-text" id="streakText">连掷同象 0 / 3</span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="table" id="table">
+        <svg class="bagua" viewBox="0 0 322 250" aria-hidden="true">
+          <defs>
+            <path id="ringPath" d="M 161,125 m -126,0 a 126,95 0 1,1 252,0 a 126,95 0 1,1 -252,0"/>
+          </defs>
+          <circle cx="161" cy="125" r="118" fill="none" stroke="rgba(236,198,138,.13)" stroke-dasharray="2 7"/>
+          <text font-size="14" letter-spacing="9" fill="rgba(236,198,138,.34)" font-family="serif">
+            <textPath href="#ringPath" startOffset="13%">乾 兑 离 震 巽 坎 艮 坤</textPath>
+          </text>
+        </svg>
+
+        <div class="shadow" id="sh1"></div>
+        <div class="shadow" id="sh2"></div>
+
+        <!-- 筊杯一 -->
+        <div class="block" id="b1">
+          <div class="face flat">
+            <svg viewBox="0 0 200 112">
+              <defs>
+                <linearGradient id="flatG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fbeed0"/>
+                  <stop offset=".45" stop-color="#e6cb96"/>
+                  <stop offset="1" stop-color="#bb9158"/>
+                </linearGradient>
+              </defs>
+              <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#flatG)" stroke="#8a5f33" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M34 45 C48 100 152 100 166 45 C152 78 48 78 34 45 Z" fill="none" stroke="rgba(128,86,44,.42)" stroke-width="1.6"/>
+              <path d="M40 38 C60 20 140 20 160 38" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="100" cy="79" r="10" fill="#b3342c" stroke="#f4d48c" stroke-width="1.6"/>
+              <circle cx="100" cy="79" r="3.4" fill="#f4d48c"/>
+            </svg>
+          </div>
+          <div class="face convex">
+            <svg viewBox="0 0 200 112">
+              <defs>
+                <radialGradient id="convG" cx="44%" cy="32%" r="72%">
+                  <stop offset="0" stop-color="#ff9474"/>
+                  <stop offset=".24" stop-color="#d04a36"/>
+                  <stop offset=".64" stop-color="#8f201b"/>
+                  <stop offset="1" stop-color="#4a0d0c"/>
+                </radialGradient>
+                <radialGradient id="specG" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="rgba(255,230,205,.55)"/>
+                  <stop offset="1" stop-color="rgba(255,230,205,0)"/>
+                </radialGradient>
+              </defs>
+              <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#convG)" stroke="#3b0b0b" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="82" cy="64" rx="34" ry="11" fill="url(#specG)"/>
+              <path d="M36 44 C52 96 148 96 164 44" fill="none" stroke="rgba(255,190,160,.28)" stroke-width="1.5"/>
+              <circle cx="100" cy="79" r="6" fill="#f2d089"/>
+              <circle cx="100" cy="79" r="11" fill="none" stroke="rgba(242,208,137,.45)" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 筊杯二 -->
+        <div class="block" id="b2">
+          <div class="face flat">
+            <svg viewBox="0 0 200 112">
+              <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#flatG)" stroke="#8a5f33" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M34 45 C48 100 152 100 166 45 C152 78 48 78 34 45 Z" fill="none" stroke="rgba(128,86,44,.42)" stroke-width="1.6"/>
+              <path d="M40 38 C60 20 140 20 160 38" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="100" cy="79" r="10" fill="#b3342c" stroke="#f4d48c" stroke-width="1.6"/>
+              <circle cx="100" cy="79" r="3.4" fill="#f4d48c"/>
+            </svg>
+          </div>
+          <div class="face convex">
+            <svg viewBox="0 0 200 112">
+              <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#convG)" stroke="#3b0b0b" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="82" cy="64" rx="34" ry="11" fill="url(#specG)"/>
+              <path d="M36 44 C52 96 148 96 164 44" fill="none" stroke="rgba(255,190,160,.28)" stroke-width="1.5"/>
+              <circle cx="100" cy="79" r="6" fill="#f2d089"/>
+              <circle cx="100" cy="79" r="11" fill="none" stroke="rgba(242,208,137,.45)" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="throw-row">
+      <button id="throwBtn" type="button">
+        <svg class="cup" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 36 C24 84 76 84 88 36 C74 60 26 60 12 36 Z" fill="#ffe3b4" opacity=".92"/></svg>
+        <span id="throwText">掷 筊</span>
+      </button>
+      <div class="hint" id="hint">静心默念所问，轻点「掷筊」</div>
+      <div class="stat" id="stat"></div>
+    </div>
+
+    <!-- ===== 结果 ===== -->
+    <section class="result" id="resultCard" data-type="sheng" aria-live="polite">
+      <div class="res-head">
+        <div class="res-name" id="resName">圣杯</div>
+        <div class="res-tag" id="resTag">上吉 · 神明应允</div>
+      </div>
+      <div class="res-form" id="resForm">一平一凸 · 一阴一阳</div>
+      <p class="res-desc" id="resDesc"></p>
+      <p class="res-tip" id="resTip"></p>
+      <div class="res-q" id="resQ"></div>
+      <div class="res-actions">
+        <button class="btn-ghost" id="copyBtn" type="button">复制此卦</button>
+        <button class="btn-ghost" id="againBtn" type="button">再掷一次</button>
+      </div>
+    </section>
+
+    <!-- ===== 卦历 ===== -->
+    <section class="history">
+      <div class="h-title">
+        <h2>卦 历</h2>
+        <button class="h-clear" id="clearHistory" type="button">清空</button>
+      </div>
+      <div class="h-list" id="historyList">
+        <div class="h-empty">尚无卦象，掷出第一杯吧</div>
+      </div>
+    </section>
+
+    <!-- ===== 规则 ===== -->
+    <section class="rules">
+      <h2>掷 筊 须 知</h2>
+      <ol>
+        <li>净手静心，把问题默念成一个能用 <b>「是 / 否」</b> 回答的问句。</li>
+        <li>轻掷双筊，等它们落定：<b>一平一凸为圣杯</b>，<b>双平为笑杯</b>，<b>双凸为阴杯</b>，直立不倒为<b>立杯</b>。</li>
+        <li>同一问题<b>连掷三次成卦</b>：三圣杯为应允，三笑杯为神明不答，三阴杯为不许。</li>
+        <li class="dim">心诚则灵，娱乐亦真——此页仅供消遣，人生大事，还得自己拿主意。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    赛博掷筊 · 单文件开源 · MIT License<br>
+    <a href="https://github.com/yedao31415-web/cyber-jiaobei" target="_blank" rel="noopener">github.com/yedao31415-web/cyber-jiaobei</a>
+  </footer>
+</div>
+
+<div class="seal" aria-label="制作者 叶盗">叶盗</div>
+<div class="grand" id="grand" data-type="sheng">
+  <div class="g-title" id="grandTitle"></div>
+  <div class="g-sub" id="grandSub"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   基础工具
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var STORE = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+var rand = function(a, b){ return a + Math.random() * (b - a); };
+var pick = function(arr){ return arr[Math.floor(Math.random() * arr.length)]; };
+var clamp = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+
+/* ============================================================
+   卦象定义
+   ============================================================ */
+var RESULTS = {
+  sheng: {
+    name:'圣杯', tag:'上吉 · 神明应允', form:'一平一凸 · 一阴一阳', cls:'sheng',
+    desc:'阴阳相合，神明点头。你所问之事，方向可行——放手去做，但别忘了谋事在人。',
+    tip:'若问一件事是否可成：可着手推进；若问时机：眼下便是。'
+  },
+  xiao: {
+    name:'笑杯', tag:'中平 · 神明含笑', form:'双平面朝上 · 双阳', cls:'xiao',
+    desc:'神明笑而不答。多半是问题问得含糊、心里其实早有答案，或是时机未到、不必再问。',
+    tip:'把问题改成一个清清楚楚的是非题，静心片刻，再掷一次。'
+  },
+  yin: {
+    name:'阴杯', tag:'未允 · 神明摇头', form:'双凸面朝上 · 双阴', cls:'yin',
+    desc:'神明摇头，此路不通。所求之事眼下不宜强求，退一步，换个方向或改日再问。',
+    tip:'若执意要问，可连掷三次成卦：三阴杯为不许，宜止。'
+  },
+  li: {
+    name:'立杯', tag:'异象 · 千载难逢', form:'一筊直立 · 神明显迹', cls:'li',
+    desc:'筊杯直立不倒，古称「立杯」，是极罕见的异象。相传为神明明示，或大吉，或大凶，唯心自省。',
+    tip:'此象难得，宜静心自问，不妄下断语。'
+  }
+};
+
+var TRIPLE = {
+  sheng:{ title:'三圣杯', sub:'连掷三次皆得圣杯 · 神明应允，所求可成' },
+  xiao:{ title:'三笑杯', sub:'三次皆笑而不答 · 心未诚，或问题未明，宜改日再问' },
+  yin:{ title:'三阴杯', sub:'三次皆摇头 · 此事不可强求，宜止' },
+  li:{ title:'立杯现世', sub:'筊杯直立 · 千载难逢的异象' }
+};
+
+/* ============================================================
+   音效（WebAudio 实时合成，无外部素材）
+   ============================================================ */
+var AC = null, MG = null, noiseBuf = null;
+
+function isMuted(){ return STORE.get('sb.muted', false); }
+function audio(){
+  if (AC) { if (AC.state === 'suspended') { try{ AC.resume(); }catch(e){} } return AC; }
+  var Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return null;
+  try{
+    AC = new Ctor();
+    MG = AC.createGain();
+    MG.gain.value = 0.9;
+    MG.connect(AC.destination);
+  }catch(e){ AC = null; }
+  return AC;
+}
+function refreshMute(){
+  if (MG && AC) MG.gain.setTargetAtTime(isMuted() ? 0 : 0.9, AC.currentTime, 0.02);
+  $('soundBtn').classList.toggle('off', isMuted());
+  $('soundText').textContent = isMuted() ? '音效关' : '音效开';
+  $('soundOnIcon').style.display = isMuted() ? 'none' : '';
+  $('soundOffIcon').style.display = isMuted() ? '' : 'none';
+}
+function ensureNoise(){
+  if (noiseBuf) return noiseBuf;
+  var len = Math.floor(AC.sampleRate * 0.25);
+  noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
+  var d = noiseBuf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  return noiseBuf;
+}
+
+/* 木筊落地「嗒」的一声 */
+function clack(v, pitch){
+  var c = audio(); if (!c) return;
+  v = v || 1; pitch = pitch || 1;
+  var t = c.currentTime;
+  var src = c.createBufferSource(); src.buffer = ensureNoise();
+  var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 880 * pitch; bp.Q.value = 2.4;
+  var g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.85 * v, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+  src.connect(bp); bp.connect(g); g.connect(MG);
+  src.start(t); src.stop(t + 0.2);
+
+  var o = c.createOscillator(); o.type = 'sine';
+  o.frequency.setValueAtTime(215 * pitch, t);
+  o.frequency.exponentialRampToValueAtTime(92 * pitch, t + 0.08);
+  var og = c.createGain();
+  og.gain.setValueAtTime(0.6 * v, t);
+  og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+  o.connect(og); og.connect(MG); o.start(t); o.stop(t + 0.13);
+}
+
+/* 铃音 */
+function bell(freq, when, v, dur, type){
+  var c = audio(); if (!c) return;
+  var t = c.currentTime + (when || 0);
+  var o = c.createOscillator(); o.type = type || 'sine'; o.frequency.value = freq;
+  var g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+  o.connect(g); g.connect(MG); o.start(t); o.stop(t + dur + 0.06);
+
+  var o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.76;
+  var g2 = c.createGain();
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(v * 0.16, t + 0.014);
+  g2.gain.exponentialRampToValueAtTime(0.0004, t + dur * 0.5);
+  o2.connect(g2); g2.connect(MG); o2.start(t); o2.stop(t + dur);
+}
+
+function whoosh(){
+  var c = audio(); if (!c) return;
+  var t = c.currentTime;
+  var src = c.createBufferSource(); src.buffer = ensureNoise();
+  var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+  bp.frequency.setValueAtTime(320, t);
+  bp.frequency.exponentialRampToValueAtTime(1700, t + 0.3);
+  var g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.22, t + 0.12);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+  src.connect(bp); bp.connect(g); g.connect(MG);
+  src.start(t); src.stop(t + 0.45);
+}
+
+function resultSound(type){
+  if (type === 'sheng'){
+    bell(523.25, 0, .42, 1.9); bell(659.25, .13, .38, 1.9); bell(783.99, .26, .42, 2.3);
+  } else if (type === 'xiao'){
+    bell(880, 0, .34, .55, 'triangle'); bell(880, .16, .28, .55, 'triangle'); bell(1108.73, .32, .3, .8, 'triangle');
+  } else if (type === 'yin'){
+    bell(146.83, 0, .5, 1.7); bell(110, .06, .4, 1.9); bell(98, .1, .3, 1.6);
+  } else {
+    [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].forEach(function(f, i){ bell(f, i * 0.085, .36, 1.8); });
+  }
+}
+function tripleSound(type){
+  if (type === 'sheng' || type === 'li'){
+    [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98, 2093].forEach(function(f, i){ bell(f, i * 0.08, .38, 2.4); });
+  } else if (type === 'xiao'){
+    [880, 987.77, 880, 987.77].forEach(function(f, i){ bell(f, i * 0.14, .3, .6, 'triangle'); });
+  } else {
+    bell(123.47, 0, .55, 2.4); bell(92.5, .05, .45, 2.4);
+  }
+}
+
+/* ============================================================
+   香雾粒子 + 金屑（Canvas）
+   ============================================================ */
+var FX = (function(){
+  var cv = $('smoke');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var motes = [], sparks = [];
+  var sprite = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function makeSprite(){
+    var s = document.createElement('canvas'); s.width = 64; s.height = 64;
+    var c = s.getContext('2d');
+    var gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,226,175,0.9)');
+    gr.addColorStop(0.28, 'rgba(255,196,120,0.32)');
+    gr.addColorStop(1, 'rgba(255,170,90,0)');
+    c.fillStyle = gr; c.fillRect(0, 0, 64, 64);
+    return s;
+  }
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function newMote(init){
+    return {
+      x: Math.random() * W,
+      y: init ? Math.random() * H : H + 20,
+      r: 2 + Math.random() * 3.4,
+      vy: 0.1 + Math.random() * 0.34,
+      sway: Math.random() * Math.PI * 2,
+      sw: 0.25 + Math.random() * 0.6,
+      a: 0.05 + Math.random() * 0.14
+    };
+  }
+  function init(){
+    sprite = makeSprite();
+    resize();
+    motes = [];
+    var n = reduced ? 10 : 26;
+    for (var i = 0; i < n; i++) motes.push(newMote(true));
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  }
+  var last = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (now - last < 32) return;          // 约 30fps，省电
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    if (reduced){ return; }
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < motes.length; i++){
+      var m = motes[i];
+      m.y -= m.vy; m.sway += 0.012;
+      if (m.y < -30) motes[i] = newMote(false);
+      var x = m.x + Math.sin(m.sway) * 22;
+      var s = m.r * 4;
+      ctx.globalAlpha = m.a;
+      ctx.drawImage(sprite, x - s / 2, m.y - s / 2, s, s);
+    }
+    for (var j = sparks.length - 1; j >= 0; j--){
+      var p = sparks[j];
+      p.vy += 0.055; p.x += p.vx; p.y += p.vy; p.vx *= 0.992; p.life -= 0.016;
+      if (p.life <= 0){ sparks.splice(j, 1); continue; }
+      var ss = p.r * 4;
+      ctx.globalAlpha = Math.max(0, p.life) * 0.9;
+      ctx.drawImage(sprite, p.x - ss / 2, p.y - ss / 2, ss, ss);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function burst(x, y, n, power){
+    if (reduced) return;
+    n = n || 40; power = power || 1;
+    for (var i = 0; i < n; i++){
+      var ang = Math.random() * Math.PI * 2;
+      var sp = (0.6 + Math.random() * 3.4) * power;
+      sparks.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 1.2 * power,
+        r: 1.2 + Math.random() * 2.4,
+        life: 0.6 + Math.random() * 0.8
+      });
+    }
+  }
+  return { init: init, burst: burst };
+})();
+
+/* ============================================================
+   舞台与掷筊物理
+   ============================================================ */
+var b1 = $('b1'), b2 = $('b2'), sh1 = $('sh1'), sh2 = $('sh2');
+var stage = $('stage');
+var btn = $('throwBtn');
+var questionInput = $('question');
+var busy = false;
+var lastResult = null;
+
+/* 落点组合（桌面坐标系，x 向右、y 向画面下方） */
+var SPOTS = [
+  { a: [-62, -12], b: [58, 12] },
+  { a: [58, -14], b: [-60, 12] },
+  { a: [-56, 16], b: [54, -14] },
+  { a: [-64, 4], b: [56, -4] },
+  { a: [62, 6], b: [-52, 14] }
+];
+
+/* 静止时直接摆好两枚筊杯 */
+function restTransform(x, y, rx, ry, rz){
+  return 'translate3d(' + x + 'px,' + y + 'px,0px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) rotateZ(' + rz + 'deg)';
+}
+function placeAtRest(){
+  b1.style.transform = restTransform(-58, -6, 0, 180, -18);   // 凸面朝上
+  b1.style.opacity = 1;
+  sh1.style.transform = 'translate3d(-58px,-6px,0) rotateZ(-18deg)';
+  sh1.style.opacity = .7;
+  b2.style.transform = restTransform(56, 8, 0, 0, 15);        // 平面朝上
+  b2.style.opacity = 1;
+  sh2.style.transform = 'translate3d(56px,8px,0) rotateZ(15deg)';
+  sh2.style.opacity = .7;
+}
+
+/* 高度曲线：一段高抛 + 两次弹跳 */
+function heightAt(p, H){
+  if (p < 0.62){ return H * Math.sin(Math.PI * (p / 0.62)); }
+  if (p < 0.86){ return 30 * Math.sin(Math.PI * ((p - 0.62) / 0.24)); }
+  return 7 * Math.sin(Math.PI * ((p - 0.86) / 0.14));
+}
+
+function applyBlock(b, p){
+  var e = 1 - Math.pow(1 - p, 3);
+  var x = b.x0 + (b.x1 - b.x0) * e;
+  var y = b.y0 + (b.y1 - b.y0) * e;
+  var z = heightAt(p, b.H);
+  var f = Math.pow(1 - p, 2);
+  var rx = b.rx + b.sx * f;
+  var ry = b.ry + b.sy * f;
+  var rz = b.rz + b.sz * f;
+  b.el.style.transform =
+    'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
+    'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg)';
+  var sc = Math.max(.55, 1 - z / 430);
+  b.sh.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+  b.sh.style.opacity = Math.max(.12, .8 - z / 250).toFixed(2);
+}
+
+function toss(b1cfg, b2cfg){
+  return new Promise(function(resolve){
+    var start = performance.now();
+    var list = [b1cfg, b2cfg];
+    function frame(now){
+      var done = 0;
+      for (var i = 0; i < list.length; i++){
+        var b = list[i];
+        var p = clamp((now - start - b.delay) / b.T, 0, 1);
+        if (p <= 0) continue;
+        applyBlock(b, p);
+        if (!b.hit1 && p >= 0.62){ b.hit1 = true; clack(.55, b.pitch); if (navigator.vibrate) navigator.vibrate(8); }
+        if (!b.hit2 && p >= 0.86){ b.hit2 = true; clack(.32, b.pitch * 1.05); }
+        if (!b.hit3 && p >= 1){ b.hit3 = true; clack(.82, b.pitch); if (navigator.vibrate) navigator.vibrate([10, 30, 14]); }
+        if (p >= 1) done++;
+      }
+      if (done < list.length) requestAnimationFrame(frame);
+      else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* 抽卦：每枚筊杯 50% 平面朝上；立杯概率 0.4% */
+function drawResult(){
+  if (Math.random() < 0.004){
+    return { type: 'li', standIdx: 0, f: [null, Math.random() < 0.5] };
+  }
+  var f1 = Math.random() < 0.5, f2 = Math.random() < 0.5;
+  var type = (f1 === f2) ? (f1 ? 'xiao' : 'yin') : 'sheng';
+  return { type: type, standIdx: -1, f: [f1, f2] };
+}
+
+function buildToss(result){
+  var spot = pick(SPOTS);
+  var jx = rand(-5, 5), jy = rand(-4, 4);
+  var ax = spot.a[0] + jx, ay = spot.a[1] + jy;
+  var bx = spot.b[0] - jx, by = spot.b[1] - jy;
+
+  function cfg(el, sh, i, tx, ty, stand, flatUp){
+    var spinX, spinY, spinZ;
+    if (stand){
+      // 立杯：筊杯竖立不倒（绕 X 轴立起）
+      return {
+        el: el, sh: sh, x0: i ? 48 : -48, y0: 122, x1: tx, y1: ty,
+        rx: 90, ry: 0, rz: rand(-14, 14),
+        sx: 360 * rand(2, 3.2), sy: 360 * rand(1, 2), sz: rand(-260, 260),
+        H: rand(120, 160), T: rand(1020, 1140), delay: i * 70,
+        pitch: i ? 1.08 : .94, hit1: false, hit2: false, hit3: false
+      };
+    }
+    var yaw = rand(-34, 34);
+    return {
+      el: el, sh: sh, x0: i ? 46 : -46, y0: 122, x1: tx, y1: ty,
+      rx: 0, ry: flatUp ? 0 : 180, rz: yaw,
+      sx: 360 * rand(2, 3.6), sy: 360 * rand(1, 2.4), sz: rand(-300, 300),
+      H: rand(118, 165), T: rand(980, 1120), delay: i * 70,
+      pitch: i ? 1.08 : .94, hit1: false, hit2: false, hit3: false
+    };
+  }
+
+  return [
+    cfg(b1, sh1, 0, ax, ay, result.standIdx === 0, result.f[0]),
+    cfg(b2, sh2, 1, bx, by, result.standIdx === 1, result.f[1])
+  ];
+}
+
+/* ============================================================
+   连掷 / 历史 / 统计
+   ============================================================ */
+var streak = { type: null, n: 0 };
+
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+function getStats(){
+  var s = STORE.get('sb.stats', null);
+  if (!s || s.date !== todayKey()) return { date: todayKey(), total: 0, sheng: 0 };
+  return s;
+}
+function bumpStats(type){
+  var s = getStats();
+  s.total++;
+  if (type === 'sheng') s.sheng++;
+  STORE.set('sb.stats', s);
+  renderStats(s);
+}
+function renderStats(s){
+  $('stat').textContent = s.total ? ('今日已掷 ' + s.total + ' 次 · 得圣杯 ' + s.sheng + ' 次') : '';
+}
+
+function renderStreak(){
+  var dots = document.querySelectorAll('#streak .dot');
+  for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < streak.n);
+  $('streak').setAttribute('data-type', streak.type || 'sheng');
+  $('streakText').textContent = '连掷同象 ' + streak.n + ' / 3';
+}
+function resetStreak(){
+  streak.type = null; streak.n = 0; renderStreak();
+}
+
+function getHistory(){ var h = STORE.get('sb.history', []); return Array.isArray(h) ? h : []; }
+function renderHistory(){
+  var list = $('historyList');
+  var data = getHistory();
+  if (!data.length){
+    list.innerHTML = '<div class="h-empty">尚无卦象，掷出第一杯吧</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < data.length; i++){
+    var it = data[i];
+    var d = new Date(it.t);
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2), ss = ('0' + d.getSeconds()).slice(-2);
+    var name = (RESULTS[it.r] || RESULTS.sheng).name;
+    html += '<div class="h-item" data-type="' + it.r + '">' +
+      '<span class="h-name">' + name + '</span>' +
+      '<span class="h-q"></span>' +
+      '<span class="h-time">' + hh + ':' + mm + ':' + ss + '</span>' +
+      '</div>';
+  }
+  list.innerHTML = html;
+  var nodes = list.querySelectorAll('.h-q');
+  for (var k = 0; k < nodes.length; k++) nodes[k].textContent = data[k].q || '未填写所问';
+}
+
+/* ============================================================
+   Toast
+   ============================================================ */
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+}
+
+/* ============================================================
+   成卦 / 异象横幅
+   ============================================================ */
+var grandTimer = null;
+function showGrand(type, title, sub){
+  var g = $('grand');
+  g.setAttribute('data-type', type);
+  $('grandTitle').textContent = title;
+  $('grandSub').textContent = sub;
+  g.classList.add('show');
+  clearTimeout(grandTimer);
+  grandTimer = setTimeout(function(){ g.classList.remove('show'); }, 2800);
+}
+
+/* ============================================================
+   展示结果
+   ============================================================ */
+function showResult(result, question){
+  var info = RESULTS[result.type];
+  var card = $('resultCard');
+  card.setAttribute('data-type', result.type);
+  $('resName').textContent = info.name;
+  $('resTag').textContent = info.tag;
+  $('resForm').textContent = info.form;
+  $('resDesc').textContent = info.desc;
+  $('resTip').textContent = '→ ' + info.tip;
+  $('resQ').textContent = '所问：' + (question || '未填写所问');
+
+  // 重新触发名字的入场动画
+  var nameEl = $('resName');
+  nameEl.style.animation = 'none';
+  void nameEl.offsetWidth;
+  nameEl.style.animation = '';
+
+  card.classList.add('show');
+  lastResult = { type: result.type, question: question || '未填写所问', t: Date.now() };
+
+  // 音效 + 金屑
+  resultSound(result.type);
+  var cx = window.innerWidth / 2, cy = stage.getBoundingClientRect().top + stage.offsetHeight / 2;
+  if (result.type === 'sheng') FX.burst(cx, cy, 26, 0.9);
+  else if (result.type === 'xiao') FX.burst(cx, cy, 20, 0.8);
+  else if (result.type === 'yin') FX.burst(cx, cy, 14, 0.6);
+  else FX.burst(cx, cy, 90, 1.8);
+
+  if (result.type === 'li'){
+    (result.standIdx === 1 ? b2 : b1).classList.add('standing');
+  }
+
+  // 连掷成卦
+  if (streak.type === result.type) streak.n++;
+  else { streak.type = result.type; streak.n = 1; }
+
+  if (result.type === 'li'){
+    // 立杯直接成全幅异象
+    showGrand('li', TRIPLE.li.title, TRIPLE.li.sub);
+    tripleSound('li');
+    FX.burst(cx, cy, 120, 2.0);
+    resetStreak();
+  } else if (streak.n >= 3){
+    showGrand(result.type, TRIPLE[result.type].title, TRIPLE[result.type].sub);
+    tripleSound(result.type);
+    FX.burst(cx, cy, result.type === 'sheng' ? 90 : 36, result.type === 'sheng' ? 1.6 : 1.0);
+    resetStreak();
+  } else {
+    renderStreak();
+  }
+
+  // 卦历
+  var hist = getHistory();
+  hist.unshift({ t: Date.now(), q: question || '', r: result.type });
+  if (hist.length > 12) hist.length = 12;
+  STORE.set('sb.history', hist);
+  renderHistory();
+  bumpStats(result.type);
+
+  // 让结果卡进入视野（仅当被遮挡时）
+  try{
+    var r = card.getBoundingClientRect();
+    if (r.bottom > window.innerHeight) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }catch(e){}
+}
+
+/* ============================================================
+   掷筊主流程
+   ============================================================ */
+function startThrow(){
+  if (busy) return;
+  busy = true;
+  btn.disabled = true;
+  $('throwText').textContent = '掷 筊 中';
+  $('hint').style.opacity = .35;
+  $('resultCard').classList.remove('show');
+  b1.classList.remove('standing'); b2.classList.remove('standing');
+
+  if (audio()) whoosh();
+
+  var question = questionInput.value.trim();
+  var result = drawResult();
+  var t = buildToss(result);
+
+  // 先把两枚筊杯挪回起手位置
+  t.forEach(function(b){
+    b.el.style.transform = 'translate3d(' + b.x0 + 'px,122px,34px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
+    b.sh.style.transform = 'translate3d(' + b.x0 + 'px,122px,0) scale(.95)';
+    b.sh.style.opacity = .25;
+  });
+
+  toss(t[0], t[1]).then(function(){
+    setTimeout(function(){
+      showResult(result, question);
+      busy = false;
+      btn.disabled = false;
+      $('throwText').textContent = '再 掷';
+      $('hint').style.opacity = 1;
+      $('hint').textContent = '可换个问法，再问一次';
+    }, 90);
+  });
+}
+
+/* ============================================================
+   复制卦文
+   ============================================================ */
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ============================================================
+   事件绑定与启动
+   ============================================================ */
+function bind(){
+  btn.addEventListener('click', startThrow);
+
+  $('againBtn').addEventListener('click', startThrow);
+
+  $('copyBtn').addEventListener('click', function(){
+    if (!lastResult) return;
+    var info = RESULTS[lastResult.type];
+    var d = new Date(lastResult.t);
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    var text = '【赛博扔圣杯】' + info.name + ' · ' + info.tag + '\n' +
+      '卦象：' + info.form + '\n' +
+      '所问：' + lastResult.question + '\n' +
+      info.desc + '\n' +
+      '（' + hh + ':' + mm + ' 掷于赛博神案）';
+    copyText(text).then(function(ok){ toast(ok ? '卦文已复制，可分享给朋友' : '复制失败，请长按手动复制'); });
+  });
+
+  var chips = document.querySelectorAll('#chips .chip');
+  for (var i = 0; i < chips.length; i++){
+    chips[i].addEventListener('click', function(){
+      var on = this.classList.contains('on');
+      for (var j = 0; j < chips.length; j++) chips[j].classList.remove('on');
+      if (!on){
+        this.classList.add('on');
+        questionInput.value = this.textContent;
+      } else {
+        questionInput.value = '';
+      }
+    });
+  }
+  questionInput.addEventListener('input', function(){
+    for (var j = 0; j < chips.length; j++) chips[j].classList.toggle('on', chips[j].textContent === questionInput.value.trim());
+  });
+
+  var sb = $('soundBtn');
+  sb.addEventListener('click', function(){
+    STORE.set('sb.muted', !isMuted());
+    if (!isMuted()) audio();
+    refreshMute();
+    if (!isMuted()) clack(.5, 1);
+  });
+
+  $('clearHistory').addEventListener('click', function(){
+    if (!getHistory().length){ toast('卦历本来就是空的'); return; }
+    STORE.set('sb.history', []);
+    renderHistory();
+    toast('卦历已清空');
+  });
+}
+
+function init(){
+  FX.init();
+  bind();
+  placeAtRest();
+  refreshMute();
+  renderHistory();
+  renderStreak();
+  renderStats(getStats());
+  // 初始状态：结果卡、提示文案
+  $('hint').textContent = '静心默念所问，轻点「掷筊」';
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
