@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="赛博扔圣杯 · 潮汕跋杯问事">
   <defs>
+  <style>@font-face{font-family:"YeDaoSeal";src:url(data:font/woff2;base64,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) format("woff2");} .seal-txt{font-family:"YeDaoSeal","STKaiti","KaiTi",serif;font-weight:400;}</style>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f9f3e4"/>
       <stop offset=".5" stop-color="#f3ebd8"/>
@@ -124,10 +125,10 @@
   <text x="600" y="464" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="15" letter-spacing="6" fill="#94846c">潮汕民俗 · 单文件零依赖 · 圣杯 / 笑杯 / 阴杯 / 立杯</text>
 
   <!-- 叶盗朱印 -->
-  <g transform="translate(1088,356) rotate(-2)">
+  <g transform="translate(1088,356)">
     <rect width="48" height="76" rx="7" fill="#b03527"/>
     <rect x="4.5" y="4.5" width="39" height="67" rx="3.5" fill="none" stroke="#fdf0d6" stroke-opacity=".8" stroke-width="1.4"/>
-    <text x="24" y="33" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="27" font-weight="900" fill="#fdf3e0">叶</text>
-    <text x="24" y="64" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="27" font-weight="900" fill="#fdf3e0">盗</text>
+    <text class="seal-txt" x="24" y="34" text-anchor="middle" font-size="32" fill="#fdf3e0">叶</text>
+    <text class="seal-txt" x="24" y="69" text-anchor="middle" font-size="32" fill="#fdf3e0">盗</text>
   </g>
 </svg>
