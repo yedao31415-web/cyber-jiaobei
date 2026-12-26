@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="赛博扔圣杯 · 电子掷筊">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b0d10"/>
+      <stop offset=".55" stop-color="#0d170d"/>
+      <stop offset="1" stop-color="#08070c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="62%" r="55%">
+      <stop offset="0" stop-color="#ecc68a" stop-opacity=".22"/>
+      <stop offset=".6" stop-color="#b98a4a" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e2"/>
+      <stop offset=".52" stop-color="#ecc68a"/>
+      <stop offset="1" stop-color="#a9742f"/>
+    </linearGradient>
+    <linearGradient id="flatG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeed0"/>
+      <stop offset=".45" stop-color="#e6cb96"/>
+      <stop offset="1" stop-color="#bb9158"/>
+    </linearGradient>
+    <radialGradient id="convG" cx="44%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ff9474"/>
+      <stop offset=".24" stop-color="#d04a36"/>
+      <stop offset=".64" stop-color="#8f201b"/>
+      <stop offset="1" stop-color="#4a0d0c"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ecc68a" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="gridMask" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="fade"><rect width="1200" height="480" fill="url(#gridMask)"/></mask>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <rect width="1200" height="480" fill="url(#grid)" mask="url(#fade)"/>
+  <rect width="1200" height="480" fill="url(#halo)"/>
+
+  <!-- 神案 -->
+  <ellipse cx="600" cy="356" rx="296" ry="78" fill="#2a1416" stroke="#ecc68a" stroke-opacity=".36" stroke-width="2"/>
+  <ellipse cx="600" cy="356" rx="272" ry="68" fill="none" stroke="#ecc68a" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 9"/>
+
+  <!-- 两枚筊杯：一凸一平 -->
+  <g transform="translate(398,286) rotate(-14)">
+    <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#convG)" stroke="#3b0b0b" stroke-width="3"/>
+    <ellipse cx="82" cy="64" rx="34" ry="11" fill="#ffe6cd" fill-opacity=".35"/>
+    <circle cx="100" cy="79" r="7" fill="#f2d089"/>
+  </g>
+  <g transform="translate(632,296) rotate(12)">
+    <path d="M14 34 C40 132 160 132 186 34 C160 86 40 86 14 34 Z" fill="url(#flatG)" stroke="#8a5f33" stroke-width="3"/>
+    <path d="M34 45 C48 100 152 100 166 45 C152 78 48 78 34 45 Z" fill="none" stroke="#80562c" stroke-opacity=".42" stroke-width="2"/>
+    <circle cx="100" cy="79" r="11" fill="#b3342c" stroke="#f4d48c" stroke-width="2"/>
+    <circle cx="100" cy="79" r="3.6" fill="#f4d48c"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="600" y="118" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" letter-spacing="12" fill="#b98a4a">CYBER · JIAOBEI</text>
+  <text x="600" y="215" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',serif" font-size="98" font-weight="900" letter-spacing="14" fill="url(#gold)">赛博扔圣杯</text>
+  <text x="600" y="264" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',serif" font-size="24" letter-spacing="10" fill="#a99d8b">心诚则灵 · 电子掷筊</text>
+
+  <!-- 底部小字 -->
+  <text x="600" y="464" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="16" letter-spacing="6" fill="#8b806f">单文件 · 零依赖 · 圣杯 / 笑杯 / 阴杯 / 立杯</text>
+
+  <!-- 叶盗朱印 -->
+  <g transform="translate(1112,394)">
+    <rect width="46" height="64" rx="8" fill="#a52a22" stroke="#ffe0b2" stroke-opacity=".62" stroke-width="2"/>
+    <text x="23" y="43" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="19" font-weight="900" fill="#ffe9c9">叶盗</text>
+  </g>
+</svg>
