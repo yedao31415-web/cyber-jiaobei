@@ -80,7 +80,7 @@ https://yedao31415-web.github.io/cyber-jiaobei/
 - 抛物线：`heightAt()` 分段正弦曲线；旋转用 `(1 - p)²` 衰减到目标姿态
 - 粒子：石榴花瓣与金屑用离屏 Canvas 精灵 + `requestAnimationFrame`（约 30fps，小屏也省电）
 - 音效：`AudioContext` 白噪声 + 带通滤波 + 正弦衰减合成木击声与铃音
-- 朱印：字体取 Ma Shan Zheng（马善政毛笔楷书，SIL OFL 1.1）中「叶盗」二字子集内嵌（约 1.5KB），不依赖系统字体
+- 朱印：朱砂方印，字体取 LXGW WenKai Bold（霞鹜文楷，SIL OFL 1.1）中「叶盗」二字子集内嵌（约 1.1KB），不依赖系统字体
 
 ## License
 
