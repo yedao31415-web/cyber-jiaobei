@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>赛博扔圣杯 · 电子掷筊</title>
-<meta name="description" content="赛博扔圣杯：在线电子掷筊。轻点一掷，圣杯、笑杯、阴杯、立杯皆有可能；支持连掷成卦、卦历留存，单文件开源。">
+<title>赛博扔圣杯 · 潮汕跋杯问事</title>
+<meta name="description" content="赛博扔圣杯：在线电子掷筊，潮汕话称「跋杯」。轻点一掷，圣杯、笑杯、阴杯、立杯皆有可能；支持连掷成卦、卦历留存，单文件开源。">
 <meta name="theme-color" content="#f2e9d6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f6efe0'/%3E%3Crect x='8' y='8' width='84' height='84' rx='12' fill='none' stroke='%23b5382c' stroke-width='3'/%3E%3Cpath d='M22 40 C34 86 66 86 78 40 C66 62 34 62 22 40 Z' fill='%23b5382c'/%3E%3Ccircle cx='50' cy='56' r='5' fill='%23f6efe0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f6efe0'/%3E%3Crect x='5' y='5' width='90' height='90' rx='16' fill='none' stroke='%23b23a2c' stroke-width='4'/%3E%3Ccircle cx='50' cy='24' r='12' fill='%23d9707d'/%3E%3Ccircle cx='74' cy='42' r='12' fill='%23e0b13c'/%3E%3Ccircle cx='65' cy='70' r='12' fill='%232f8a6a'/%3E%3Ccircle cx='35' cy='70' r='12' fill='%2331628f'/%3E%3Ccircle cx='26' cy='42' r='12' fill='%23d9707d'/%3E%3Ccircle cx='50' cy='48' r='9' fill='%23c9a15c'/%3E%3C/svg%3E">
 <style>
 :root{
   --paper:#f2e9d6;
@@ -20,9 +20,10 @@
   --line-2:#bfa87e;
   --red:#b5382c;
   --red-deep:#8d261d;
-  --jade:#2b7c6d;
-  --indigo:#46566e;
-  --amber:#9a6a12;
+  --jade:#2b8a6c;
+  --indigo:#2e5f8e;
+  --amber:#9c6a12;
+  --gold:#c9a15c;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
@@ -78,6 +79,7 @@ h1{
 .tagline span{padding-left:.32em;}
 .tagline::before, .tagline::after{content:""; height:1px; width:46px; background:linear-gradient(90deg, rgba(160,130,80,0), rgba(160,130,80,.65));}
 .tagline::after{transform:scaleX(-1);}
+.crest{display:block; width:min(332px,86%); height:auto; margin:2px auto -4px;}
 
 /* ===== 所问之事 ===== */
 .quest{
@@ -114,9 +116,9 @@ h1{
 }
 .streak-text{font-size:12px; letter-spacing:.18em; color:var(--muted); margin-left:6px;}
 .streak[data-type="sheng"] .dot.on{background:var(--red); border-color:var(--red); box-shadow:0 0 0 3px rgba(181,56,44,.14);}
-.streak[data-type="xiao"] .dot.on{background:var(--jade); border-color:var(--jade); box-shadow:0 0 0 3px rgba(43,124,109,.14);}
-.streak[data-type="yin"] .dot.on{background:var(--indigo); border-color:var(--indigo); box-shadow:0 0 0 3px rgba(70,86,110,.14);}
-.streak[data-type="li"] .dot.on{background:var(--amber); border-color:var(--amber); box-shadow:0 0 0 3px rgba(154,106,18,.16);}
+.streak[data-type="xiao"] .dot.on{background:var(--jade); border-color:var(--jade); box-shadow:0 0 0 3px rgba(43,138,108,.16);}
+.streak[data-type="yin"] .dot.on{background:var(--indigo); border-color:var(--indigo); box-shadow:0 0 0 3px rgba(46,95,142,.16);}
+.streak[data-type="li"] .dot.on{background:var(--amber); border-color:var(--amber); box-shadow:0 0 0 3px rgba(156,106,18,.16);}
 
 /* ===== 筊台（墨玉罗盘） ===== */
 .stage{position:relative; height:340px; perspective:880px; perspective-origin:50% 30%;}
@@ -131,19 +133,19 @@ h1{
   transform:rotateX(54deg); transform-style:preserve-3d;
   border-radius:50%;
   background:
-    radial-gradient(ellipse at 32% 22%, rgba(255,196,140,.16), rgba(255,190,130,0) 46%),
-    radial-gradient(ellipse at 50% 46%, #3d3a47 0%, #272531 46%, #191822 78%, #100f16 100%);
+    radial-gradient(ellipse at 32% 22%, rgba(255,190,130,.15), rgba(255,185,120,0) 46%),
+    radial-gradient(ellipse at 50% 46%, #3a322c 0%, #241f1b 46%, #161311 78%, #0d0b0a 100%);
   box-shadow:
-    inset 0 0 52px rgba(0,0,0,.74),
-    inset 0 0 0 1.5px rgba(216,184,130,.42),
-    0 0 0 4px rgba(74,58,40,.62),
-    0 0 0 5px rgba(196,164,112,.42),
-    0 30px 36px -18px rgba(70,50,25,.55),
-    0 0 0 12px rgba(120,90,50,.06);
+    inset 0 0 52px rgba(0,0,0,.78),
+    inset 0 0 0 2px rgba(201,161,92,.6),
+    0 0 0 4px #9c3325,
+    0 0 0 6px rgba(201,161,92,.62),
+    0 32px 38px -18px rgba(66,40,18,.6),
+    0 0 0 13px rgba(156,51,37,.08);
 }
 .table::before{
   content:""; position:absolute; inset:8px; border-radius:50%;
-  border:1px dashed rgba(216,184,130,.26); pointer-events:none;
+  border:1px dashed rgba(201,161,92,.32); pointer-events:none;
 }
 .bagua{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible;}
 
@@ -168,7 +170,7 @@ h1{
   position:relative; display:flex; align-items:center; justify-content:center; gap:12px;
   min-width:196px; height:58px; padding:0 30px; border-radius:8px; cursor:pointer;
   border:1px solid #7f2019;
-  background:linear-gradient(180deg, #c64a37 0%, #ac3227 52%, #92261d 100%);
+  background:linear-gradient(180deg, #c4492f 0%, #a93225 52%, #8f251c 100%);
   color:#fdf3e0; font-family:inherit; font-weight:800; font-size:21px; letter-spacing:.42em; text-indent:.42em;
   text-shadow:0 1px 1px rgba(80,12,8,.55);
   box-shadow:
@@ -197,7 +199,7 @@ h1{
 /* ===== 结果卡（一纸签文） ===== */
 .result{
   --c:var(--red); --c-bg:rgba(181,56,44,.07); --c-line:rgba(181,56,44,.4);
-  margin-top:26px; padding:24px 22px 18px; position:relative; overflow:hidden; border-radius:6px;
+  margin-top:26px; padding:24px 22px 22px; position:relative; overflow:hidden; border-radius:6px;
   background:linear-gradient(180deg, #fdfaf2 0%, #faf4e7 100%);
   border:1px solid var(--line-2);
   box-shadow:0 1px 0 rgba(255,255,255,.85) inset, 0 20px 36px -26px rgba(90,66,30,.6);
@@ -205,23 +207,18 @@ h1{
 }
 .result.show{display:block; animation:cardIn .48s cubic-bezier(.2,.8,.2,1) both;}
 @keyframes cardIn{0%{opacity:0; transform:translateY(12px);}100%{opacity:1; transform:none;}}
-.result[data-type="xiao"]{--c:var(--jade); --c-bg:rgba(43,124,109,.07); --c-line:rgba(43,124,109,.42);}
-.result[data-type="yin"]{--c:var(--indigo); --c-bg:rgba(70,86,110,.07); --c-line:rgba(70,86,110,.42);}
-.result[data-type="li"]{--c:var(--amber); --c-bg:rgba(154,106,18,.08); --c-line:rgba(154,106,18,.46);}
+.result[data-type="xiao"]{--c:var(--jade); --c-bg:rgba(43,138,108,.07); --c-line:rgba(43,138,108,.42);}
+.result[data-type="yin"]{--c:var(--indigo); --c-bg:rgba(46,95,142,.07); --c-line:rgba(46,95,142,.42);}
+.result[data-type="li"]{--c:var(--amber); --c-bg:rgba(156,106,18,.08); --c-line:rgba(156,106,18,.46);}
 /* 内框 */
 .result::before{content:""; position:absolute; inset:6px; border:1px solid rgba(176,152,108,.5); border-radius:2px; pointer-events:none;}
-/* 四角朱线 */
-.result::after{
-  content:""; position:absolute; inset:12px; pointer-events:none; opacity:.8;
-  background:
-    linear-gradient(var(--c),var(--c)) left top/10px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) left top/1.5px 10px no-repeat,
-    linear-gradient(var(--c),var(--c)) right top/10px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) right top/1.5px 10px no-repeat,
-    linear-gradient(var(--c),var(--c)) left bottom/10px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) left bottom/1.5px 10px no-repeat,
-    linear-gradient(var(--c),var(--c)) right bottom/10px 1.5px no-repeat,
-    linear-gradient(var(--c),var(--c)) right bottom/1.5px 10px no-repeat;
+/* 四角嵌瓷花（潮州嵌瓷） */
+.porc{
+  position:absolute; inset:0; pointer-events:none; opacity:.92;
+  background-repeat:no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Cg%20transform='translate(14,14)'%3E%3Ccircle%20cx='0'%20cy='-6.4'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='6.1'%20cy='-2'%20r='3.8'%20fill='%23e0b13c'/%3E%3Ccircle%20cx='3.8'%20cy='5.2'%20r='3.8'%20fill='%232f8a6a'/%3E%3Ccircle%20cx='-3.8'%20cy='5.2'%20r='3.8'%20fill='%2331628f'/%3E%3Ccircle%20cx='-6.1'%20cy='-2'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='2.7'%20fill='%23c9a15c'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Cg%20transform='translate(14,14)'%3E%3Ccircle%20cx='0'%20cy='-6.4'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='6.1'%20cy='-2'%20r='3.8'%20fill='%23e0b13c'/%3E%3Ccircle%20cx='3.8'%20cy='5.2'%20r='3.8'%20fill='%232f8a6a'/%3E%3Ccircle%20cx='-3.8'%20cy='5.2'%20r='3.8'%20fill='%2331628f'/%3E%3Ccircle%20cx='-6.1'%20cy='-2'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='2.7'%20fill='%23c9a15c'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Cg%20transform='translate(14,14)'%3E%3Ccircle%20cx='0'%20cy='-6.4'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='6.1'%20cy='-2'%20r='3.8'%20fill='%23e0b13c'/%3E%3Ccircle%20cx='3.8'%20cy='5.2'%20r='3.8'%20fill='%232f8a6a'/%3E%3Ccircle%20cx='-3.8'%20cy='5.2'%20r='3.8'%20fill='%2331628f'/%3E%3Ccircle%20cx='-6.1'%20cy='-2'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='2.7'%20fill='%23c9a15c'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2028%2028'%3E%3Cg%20transform='translate(14,14)'%3E%3Ccircle%20cx='0'%20cy='-6.4'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='6.1'%20cy='-2'%20r='3.8'%20fill='%23e0b13c'/%3E%3Ccircle%20cx='3.8'%20cy='5.2'%20r='3.8'%20fill='%232f8a6a'/%3E%3Ccircle%20cx='-3.8'%20cy='5.2'%20r='3.8'%20fill='%2331628f'/%3E%3Ccircle%20cx='-6.1'%20cy='-2'%20r='3.8'%20fill='%23d9707d'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='2.7'%20fill='%23c9a15c'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px), calc(100% - 7px) calc(100% - 7px);
+  background-size:22px 22px;
 }
 .res-head{position:relative; display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-left:15px;}
 .res-head::before{content:""; position:absolute; left:0; top:8px; bottom:6px; width:4px; background:var(--c); border-radius:1px;}
@@ -289,10 +286,10 @@ footer a{color:#8a5a3c; text-decoration:none; border-bottom:1px dotted #b39c7a;}
 
 /* ===== 制作者朱印 ===== */
 .seal{
-  position:fixed; right:15px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:20;
+  position:fixed; right:15px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:36;
   width:46px; height:76px; padding:5px 0; border-radius:7px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
-  background:linear-gradient(158deg, #c84d38 0%, #b2382c 46%, #94261e 100%);
+  background:linear-gradient(158deg, #c64a30 0%, #ae3527 46%, #8d241b 100%);
   color:#fdf3e0; font-family:inherit; font-weight:900; font-size:27px; line-height:1.06; letter-spacing:0;
   text-shadow:0 1px 0 rgba(96,16,10,.6);
   box-shadow:
@@ -313,9 +310,9 @@ footer a{color:#8a5a3c; text-decoration:none; border-bottom:1px dotted #b39c7a;}
   pointer-events:none; opacity:0; transition:opacity .36s ease; text-align:center; padding:0 24px;
   --c:var(--red); --ray:rgba(181,56,44,.15);
 }
-.grand[data-type="xiao"]{--c:var(--jade); --ray:rgba(43,124,109,.16);}
-.grand[data-type="yin"]{--c:var(--indigo); --ray:rgba(70,86,110,.16);}
-.grand[data-type="li"]{--c:var(--amber); --ray:rgba(154,106,18,.17);}
+.grand[data-type="xiao"]{--c:var(--jade); --ray:rgba(43,138,108,.16);}
+.grand[data-type="yin"]{--c:var(--indigo); --ray:rgba(46,95,142,.16);}
+.grand[data-type="li"]{--c:var(--amber); --ray:rgba(156,106,18,.17);}
 .grand.show{opacity:1;}
 .grand::before{
   content:""; position:absolute; left:50%; top:50%; width:150vmax; height:150vmax; margin:-75vmax 0 0 -75vmax;
@@ -425,9 +422,44 @@ header{animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both;}
       <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
       <span id="soundText">音效开</span>
     </button>
-    <div class="kicker">CYBER · JIAOBEI</div>
+    <div class="kicker">潮 汕 · 跋 杯</div>
+    <!-- 潮汕厝角头屋脊 + 油纸灯笼 + 嵌瓷花 -->
+    <svg class="crest" viewBox="0 0 360 68" aria-hidden="true">
+      <defs>
+        <linearGradient id="lanG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8e251c"/><stop offset=".46" stop-color="#c9492f"/><stop offset="1" stop-color="#8e251c"/>
+        </linearGradient>
+      </defs>
+      <path d="M22 15 C52 17 78 38 104 46 C134 55 154 49 180 49 C206 49 226 55 256 46 C282 38 308 17 338 15" fill="none" stroke="#a8372a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M15 25 C17 18 21 13 28 12 M345 25 C343 18 339 13 332 12" fill="none" stroke="#a8372a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M34 60 H326" stroke="#a8372a" stroke-opacity=".34" stroke-width="1"/>
+      <g transform="translate(180,49)">
+        <circle cx="0" cy="-6.4" r="3.5" fill="#d9707d"/>
+        <circle cx="6.1" cy="-2" r="3.5" fill="#e0b13c"/>
+        <circle cx="3.8" cy="5.2" r="3.5" fill="#2f8a6a"/>
+        <circle cx="-3.8" cy="5.2" r="3.5" fill="#31628f"/>
+        <circle cx="-6.1" cy="-2" r="3.5" fill="#d9707d"/>
+        <circle cx="0" cy="0" r="2.5" fill="#c9a15c"/>
+      </g>
+      <g transform="translate(14,13)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#8e251c" stroke-width="1.3"/>
+        <rect x="-4" y="7" width="8" height="3" rx="1" fill="#c9a15c"/>
+        <ellipse cx="0" cy="21" rx="8.6" ry="11.5" fill="url(#lanG)"/>
+        <path d="M-5.6 15.5 C-1.8 18.4 1.8 18.4 5.6 15.5 M-5.6 26.5 C-1.8 23.6 1.8 23.6 5.6 26.5" fill="none" stroke="#ecc680" stroke-opacity=".6" stroke-width="1"/>
+        <rect x="-4" y="32" width="8" height="3" rx="1" fill="#c9a15c"/>
+        <path d="M0 35 V44 M-2.4 35 V42 M2.4 35 V42" stroke="#c9492f" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </g>
+      <g transform="translate(346,13)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#8e251c" stroke-width="1.3"/>
+        <rect x="-4" y="7" width="8" height="3" rx="1" fill="#c9a15c"/>
+        <ellipse cx="0" cy="21" rx="8.6" ry="11.5" fill="url(#lanG)"/>
+        <path d="M-5.6 15.5 C-1.8 18.4 1.8 18.4 5.6 15.5 M-5.6 26.5 C-1.8 23.6 1.8 23.6 5.6 26.5" fill="none" stroke="#ecc680" stroke-opacity=".6" stroke-width="1"/>
+        <rect x="-4" y="32" width="8" height="3" rx="1" fill="#c9a15c"/>
+        <path d="M0 35 V44 M-2.4 35 V42 M2.4 35 V42" stroke="#c9492f" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </g>
+    </svg>
     <h1>赛博扔圣杯</h1>
-    <p class="tagline"><span>心诚则灵 · 电子掷筊</span></p>
+    <p class="tagline"><span>心诚则灵 · 老爷保号</span></p>
   </header>
 
   <main>
@@ -457,11 +489,12 @@ header{animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both;}
           <defs>
             <path id="ringPath" d="M 161,125 m -126,0 a 126,95 0 1,1 252,0 a 126,95 0 1,1 -252,0"/>
           </defs>
-          <ellipse cx="161" cy="125" rx="152" ry="116" fill="none" stroke="rgba(218,186,132,.24)" stroke-width="1"/>
-          <circle cx="161" cy="125" r="118" fill="none" stroke="rgba(218,186,132,.3)" stroke-dasharray="2 7"/>
-          <circle cx="161" cy="125" r="104" fill="none" stroke="rgba(218,186,132,.18)" stroke-dasharray="1 5"/>
-          <path d="M 161,11 L 166,24 L 161,20 L 156,24 Z" fill="rgba(218,186,132,.45)"/>
-          <text font-size="14" letter-spacing="9" fill="rgba(218,186,132,.52)" font-family="serif">
+          <ellipse cx="161" cy="125" rx="152" ry="116" fill="none" stroke="rgba(214,174,106,.32)" stroke-width="1"/>
+          <circle cx="161" cy="125" r="110" fill="none" stroke="rgba(214,174,106,.22)" stroke-width="4" stroke-dasharray="8 4"/>
+          <circle cx="161" cy="125" r="118" fill="none" stroke="rgba(214,174,106,.3)" stroke-dasharray="2 7"/>
+          <circle cx="161" cy="125" r="100" fill="none" stroke="rgba(214,174,106,.16)" stroke-dasharray="1 5"/>
+          <path d="M 161,9 L 167,23 L 161,19 L 155,23 Z" fill="rgba(214,174,106,.55)"/>
+          <text font-size="14" letter-spacing="9" fill="rgba(214,174,106,.58)" font-family="serif">
             <textPath href="#ringPath" startOffset="13%">乾 兑 离 震 巽 坎 艮 坤</textPath>
           </text>
         </svg>
@@ -560,6 +593,7 @@ header{animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both;}
 
     <!-- ===== 结果 ===== -->
     <section class="result" id="resultCard" data-type="sheng" aria-live="polite">
+      <i class="porc" aria-hidden="true"></i>
       <div class="res-head">
         <div class="res-name" id="resName">圣杯</div>
         <div class="res-tag" id="resTag">上吉 · 神明应允</div>
@@ -592,13 +626,13 @@ header{animation:riseIn .75s cubic-bezier(.2,.8,.2,1) both;}
         <li>净手静心，把问题默念成一个能用 <b>「是 / 否」</b> 回答的问句。</li>
         <li>轻掷双筊，等它们落定：<b>一平一凸为圣杯</b>，<b>双平为笑杯</b>，<b>双凸为阴杯</b>，直立不倒为<b>立杯</b>。</li>
         <li>同一问题<b>连掷三次成卦</b>：三圣杯为应允，三笑杯为神明不答，三阴杯为不许。</li>
-        <li class="dim">心诚则灵，娱乐亦真——此页仅供消遣，人生大事，还得自己拿主意。</li>
+        <li class="dim">潮汕话把掷筊叫作<b>「跋杯」</b>，讨个<b>「老爷保号」</b>的好彩头；心诚则灵，娱乐亦真——此页仅供消遣，人生大事，还得自己拿主意。</li>
       </ol>
     </section>
   </main>
 
   <footer>
-    赛博掷筊 · 单文件开源 · MIT License<br>
+    潮汕民俗 · 跋杯问事 · 单文件开源 · MIT License<br>
     <a href="https://github.com/yedao31415-web/cyber-jiaobei" target="_blank" rel="noopener">github.com/yedao31415-web/cyber-jiaobei</a>
   </footer>
 </div>
@@ -787,9 +821,9 @@ var FX = (function(){
     var c = s.getContext('2d');
     c.translate(32, 32); c.rotate(-0.42);
     var g = c.createLinearGradient(-20, -16, 20, 16);
-    g.addColorStop(0, 'rgba(226,128,112,.96)');
-    g.addColorStop(.55, 'rgba(206,94,82,.88)');
-    g.addColorStop(1, 'rgba(178,64,54,.8)');
+    g.addColorStop(0, 'rgba(232,110,80,.96)');
+    g.addColorStop(.55, 'rgba(210,78,54,.9)');
+    g.addColorStop(1, 'rgba(176,52,38,.82)');
     c.fillStyle = g;
     c.beginPath();
     c.moveTo(0, -23);
