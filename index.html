@@ -285,24 +285,26 @@ footer::before{content:"❖"; display:block; margin-bottom:8px; font-size:10px; 
 footer a{color:#8a5a3c; text-decoration:none; border-bottom:1px dotted #b39c7a;}
 
 /* ===== 制作者朱印 ===== */
+/* 朱印字体：Ma Shan Zheng（马善政毛笔楷书，SIL OFL 1.1）仅取「叶盗」二字的子集，约 1.5KB */
+@font-face{font-family:"YeDaoSeal"; src:url(data:font/woff2;base64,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) format("woff2"); font-display:swap;}
 .seal{
   position:fixed; right:15px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:36;
-  width:46px; height:76px; padding:5px 0; border-radius:7px;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
-  background:linear-gradient(158deg, #c64a30 0%, #ae3527 46%, #8d241b 100%);
-  color:#fdf3e0; font-family:inherit; font-weight:900; font-size:27px; line-height:1.06; letter-spacing:0;
-  text-shadow:0 1px 0 rgba(96,16,10,.6);
+  width:46px; height:76px; padding:3.5px 0 6.5px; border-radius:7px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  background:linear-gradient(180deg, #c44a30 0%, #ad3427 52%, #8f261d 100%);
+  color:#fdf3e0; font-family:"YeDaoSeal","STKaiti","KaiTi","Kaiti SC",serif; font-weight:400; font-size:31px; line-height:1; letter-spacing:0;
+  text-shadow:0 1px 0 rgba(96,16,10,.5);
   box-shadow:
     inset 0 1px 0 rgba(255,236,206,.38),
     inset 0 -3px 6px rgba(90,15,10,.35),
     0 0 0 1px rgba(122,28,20,.7),
     0 8px 16px -6px rgba(110,30,20,.5);
-  transform:rotate(-2deg); transform-origin:50% 90%;
   user-select:none; -webkit-user-select:none; pointer-events:none;
   animation:sealIn .7s cubic-bezier(.2,.9,.3,1.1) both .18s;
 }
 .seal::before{content:""; position:absolute; inset:4px; border:1.2px solid rgba(253,240,214,.78); border-radius:4px; pointer-events:none;}
-@keyframes sealIn{0%{opacity:0; transform:rotate(-2deg) scale(1.18);} 100%{opacity:1; transform:rotate(-2deg) scale(1);}}
+.seal span{display:block; position:relative;}
+@keyframes sealIn{0%{opacity:0; transform:scale(1.18);} 100%{opacity:1; transform:scale(1);}}
 
 /* ===== 异象 / 成卦横幅 ===== */
 .grand{
